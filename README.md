@@ -1,20 +1,42 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Gemini photo editor
 
-# Run and deploy your AI Studio app
+Edit an image with a short prompt while keeping provider credentials on the server.
 
-This contains everything you need to run your app locally.
+[![CI](https://github.com/Sohail-AI-Architect/gemini_ai_photo_editor/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/gemini_ai_photo_editor/actions/workflows/ci.yml) ![React](https://img.shields.io/badge/React-155e75?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-374151?style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-6d28d9?style=flat-square)
 
-View your app in AI Studio: https://ai.studio/apps/drive/1Ips635LgKk4Q2iWrbmmJgrDt-LNvDtDC
+[Check runs](https://github.com/Sohail-AI-Architect/gemini_ai_photo_editor/actions) · [Report an issue](https://github.com/Sohail-AI-Architect/gemini_ai_photo_editor/issues)
 
-## Run Locally
+## How it works
 
-**Prerequisites:**  Node.js
+React sends a bounded image request to /api/edit. The Node handler validates the input, limits requests per process and returns only a generated image. Vite mounts the same handler locally.
 
+## Run locally
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Use Node.js 24 and npm.
+
+~~~sh
+git clone https://github.com/Sohail-AI-Architect/gemini_ai_photo_editor.git
+cd gemini_ai_photo_editor
+npm ci
+cp .env.example .env
+# Configure the server key locally
+npm run dev
+~~~
+
+## Configuration
+
+Use the blank [environment template](.env.example) for local settings. Keep credentials outside Git.
+
+| Variable | Value |
+| --- | --- |
+| `GEMINI_API_KEY` | |
+
+Use JPEG, PNG or WebP up to 3 MiB. Images and prompts are sent to Gemini. Deploy the Node handler alongside the frontend and restrict public access before enabling paid usage. Static hosting alone cannot process edits. Rotate any key previously built into a client bundle.
+
+## Verify changes
+
+~~~sh
+npm run lint
+GEMINI_API_KEY=offline-build-marker npm run build
+npm test
+~~~
